@@ -23,7 +23,7 @@
 
 本插件模拟了一个具备自动宏观调控、25种经典K线形态、智能概率博弈和可视化交割单的深度拟真股票市场。用户可以使用机器人通用的货币（如信用点）进行股票买卖、炒股理财。
 
-> 版本：**Alpha.21**
+> 版本：**3.1.0**
 
 ## ✨ 特性
 
@@ -176,10 +176,15 @@ A: 股价采用 **"智能期望模型"** 驱动，更贴近真实博弈：
   - **minAmount**: 起始股数（含）。
   - **feePercent**: 手续费比例（%）。
 - **precisionInteger**: 是否启用整数精度（默认 `false`）。
+- **sellPriceDeduction**: 卖出时的价格扣减（默认 `1`，实际成交价 = 当前价 - 此值）。
+- **buyPriceAddition**: 买入时的价格加价（默认 `1`，实际成交价 = 当前价 + 此值）。
 
-### 开发者选项
+### 熔断机制
 
-- **enableDebug**: 是否启用调试模式（默认 `false`）。开启后可使用 `bourse.test.*` 系列调试指令。
+- **circuitBreakerEnabled**: 是否启用熔断机制（默认 `false`）。
+- **circuitBreakerThreshold**: 熔断触发阈值（日跌幅百分比，默认 `0.15` 即跌 15% 触发）。
+- **circuitBreakerDuration**: 熔断持续时间（分钟，默认 `30`）。
+- **circuitBreakerExpectation**: 熔断后期望模式（`rebound` 回弹 / `random` 随机 / `flat` 持平，默认 `rebound`）。
 
 ### 宏观调控高级设置
 
